@@ -1,0 +1,47 @@
+<?php
+
+$conn = mysqli_connect("localhost","root","");
+
+if(!$conn){
+  echo "connect error " . mysqli_connect_error($conn);
+}
+
+
+$sql = "CREATE DATABASE IF NOT EXISTS todoapp";
+// to make a query
+$result = mysqli_query($conn,$sql);
+
+mysqli_close($conn);
+// create tables
+
+$conn =  mysqli_connect("localhost","root","","todoapp");
+
+if(!$conn){
+  echo "connect error " . mysqli_connect_error($conn);
+}
+
+// users 
+    // id , name  , email , password 
+
+// tasks
+    // id , title , user_id 
+    // user id foreign key 
+
+
+$sql = "CREATE TABLE IF NOT EXISTS tasks( 
+    `id` INT PRIMARY KEY AUTO_INCREMENT , 
+    `title` VARCHAR(200) NOT NULL
+    
+) ";
+
+// to make a query
+$result = mysqli_query($conn,$sql);
+
+echo mysqli_errno($conn);
+
+mysqli_close($conn);
+
+
+
+echo "<pre>";
+var_dump($conn);
